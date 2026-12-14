@@ -25,6 +25,7 @@ Albany, NY, USA · Jan 2024 – Oct 2025
 
 | Project | Tools | What I found |
 |---|---|---|
+| 🩺 [Diabetes Care Gap Analysis](./Diabetes-Care-Gap-Analysis) | SQL (PostgreSQL), Google Sheets | 2 diabetics had no kidney screening on record; patients under 45 were nearly 5x more likely to miss their A1c goal (33% vs 7%) |
 | 🛒 [Retail Store Orders Analysis](./Retail_Store_Orders_Analysis) | SQL (MySQL) | Found 8 bulk-buyer customers; Stationery led international sales by quantity, Furniture by revenue |
 | 📉 [Customer Churn Analysis](./Customer%20Churn%20Analysis) | Python, Seaborn, Scikit-learn | Complaints and short tenure were the strongest drivers of a 16.8% churn rate |
 | 🎬 [Movie Rating Prediction](./Upcoming%20Movie_Rating_Prediction) | Python (Pandas, NumPy) | Longer films and history, war, and animation genres tend to rate higher |
@@ -37,11 +38,11 @@ Albany, NY, USA · Jan 2024 – Oct 2025
 
 ## 🛠️ Skills
 
-- **SQL & Databases:** SQL (joins, window functions, subqueries), PL/SQL, MySQL, Oracle SQL Developer, query performance tuning
+- **SQL & Databases:** SQL (joins, window functions, subqueries), PL/SQL, MySQL, PostgreSQL, Oracle SQL Developer, query performance tuning
 - **Python:** Pandas, NumPy, Seaborn, Scikit-learn
 - **Visualization & BI:** Tableau Desktop & Tableau Server, Power BI
 - **Excel:** Power Query, Pivot Tables
-- **Analysis:** Data cleaning & validation, EDA, hypothesis testing, forecasting, variance reporting
+- **Analysis:** Data cleaning & validation, EDA, hypothesis testing, forecasting, variance reporting, healthcare quality measures (HEDIS)
 
 ---
 
