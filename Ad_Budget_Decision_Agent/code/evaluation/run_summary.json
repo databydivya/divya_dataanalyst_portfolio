@@ -1,0 +1,57 @@
+{
+ "rows": 500,
+ "paths": {
+  "parse_ai": 500,
+  "mode_overridden_by_rule": 4,
+  "judgment_ai": 500,
+  "rationale_ai": 495,
+  "with_media": 249,
+  "template_tests_after_check": 17,
+  "creative_recs_dropped_visual_or_timestamp": 4,
+  "row_full_ai_path": 495,
+  "required_test_missing_template": 21,
+  "rationale_template": 5,
+  "row_partial_ai": 5
+ },
+ "ai_retry_cases_required_test": [
+  "case_88",
+  "case_119",
+  "case_122",
+  "case_124",
+  "case_126",
+  "case_168",
+  "case_172",
+  "case_192",
+  "case_221",
+  "case_236",
+  "case_249",
+  "case_281",
+  "case_375",
+  "case_392",
+  "case_435",
+  "case_482",
+  "case_515",
+  "case_523",
+  "case_533",
+  "case_571",
+  "case_578"
+ ],
+ "new_calls_this_run": 0,
+ "new_call_tokens": {
+  "prompt_tokens": 0,
+  "output_tokens": 0,
+  "thoughts_tokens": 0,
+  "total_tokens": 0
+ },
+ "new_calls_by_step": {},
+ "attributed_tokens_all_cached_calls": {
+  "prompt_tokens": 2328268,
+  "output_tokens": 286446,
+  "thoughts_tokens": 0,
+  "total_tokens": 2614706
+ },
+ "output": "output.csv",
+ "seconds": 9,
+ "model": "gemini-3.5-flash-lite",
+ "pacer_wait_seconds": 0
+}

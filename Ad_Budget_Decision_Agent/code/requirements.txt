@@ -1,0 +1,4 @@
+# TLS root certificates for the Gemini REST client (verification stays on).
+certifi>=2024.2.2
+# Video keyframe extraction (no system ffmpeg needed).
+opencv-python-headless>=4.9

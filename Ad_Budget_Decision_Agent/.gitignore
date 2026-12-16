@@ -1,0 +1,12 @@
+# Never commit secrets or local files
+.env
+code/.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+code/cache/
+dataset/
+*.zip
+.DS_Store
+code/traces/
