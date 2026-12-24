@@ -1,91 +1,55 @@
-# 🏆 Data Deletion Audit Agent: HackerRank Orchestrate Hackathon
+# Data Deletion Audit: Finding Leftover Personal Data
 
-**AI Agent · Python · SQL · Claude API** · HackerRank Orchestrate, October 2026
+Python · data quality · data auditing
 
-> **Final rank: #301 of 4,094 participants (top 8%)** · Certificate of Achievement, verified by HackerRank
+🏆 **Final rank: #301 of 4,094 participants (top 8%)** · HackerRank Orchestrate, October 2026 (24-hour hackathon) · Certificate of Achievement, verified by HackerRank
 
-![HackerRank Orchestrate Certificate of Achievement](certificate.png)
+When someone asks a company to delete their data (for example, under GDPR), it has to be removed from every system, including databases, backups, logs and documents. This audit checks whether each deletion request was really completed, or whether copies of the person's data were left behind.
 
-## 🎯 The Problem
+## Results
 
-When a person asks a company to delete their data (as under GDPR), the data has to be removed from every system: databases, backups, logs, documents, search indexes and more. The challenge, called **"Ghost Data Still Exists"**, was to build an AI agent that checks whether a deletion request was really completed, or whether copies of the person's data were still left somewhere.
+I audited 518 deletion requests in a test dataset:
 
-For each of **518 deletion requests**, the agent had to decide:
+| Outcome | Requests |
+|---|---:|
+| Incomplete, personal data still present | 354 (68%) |
+| Complete | 154 |
+| Not a deletion request | 10 |
 
-- whether the deletion is `COMPLETE`, `INCOMPLETE`, or `NOT_APPLICABLE` (the person never asked for deletion)
-- which records still expose the person, and which syncs or backups could bring the data back
-- the ordered steps to fix it (findings → remediation → verification)
-
-## 🛠 My Approach
-
-```
-evidence files ──► parse into one record shape ──► match the person (current + old emails, IDs)
-      ──► find every linked record ──► state at audit time ──► apply deletion rules ──► ordered steps
-```
-
-1. **Collected the evidence.** Parsers read many file types (SQL database copies, JSON, five different log styles, text handover notes, PDFs and screenshots) and turn each one into a simple record: which system, which record, what state, and whether personal data is still exposed.
-2. **Found the person everywhere.** Each request is matched to the person's user ID and all their past emails, phone numbers and email hashes, so no copy is missed.
-3. **Traced where the data went.** Followed data lineage (for example a sync job that recreated a deleted search entry) to find hidden downstream copies.
-4. **Checked what was really there.** Only evidence captured between the request and the audit date counts. If any database copy (primary or replica) still holds the data, it is still present. A "SUCCESS" message in a log is treated as a claim, not proof.
-5. **Built the clean-up plan.** The company's deletion rules decide each record: delete, redact, anonymize or keep (security logs, legal holds). Data flows are disabled and backup restores blocked before anything is deleted.
-6. **Used AI where it helps.** Claude reads multilingual request text and admin-console screenshots. A rule-based backup (keyword rules + OCR) lets the agent run fully without paid API access.
-
-**My role:** I studied the problem and the evidence data, planned how the agent should work step by step, decided the matching and checking rules, and tested the agent on the sample cases to find and fix weak spots. I used Claude Code as a coding assistant to write the code faster.
-
-## 📊 Results
-
-On the 32 public sample cases:
+I also checked the method against 32 sample cases with known answers:
 
 | Measure | Score |
-| --- | ---: |
-| Deletion status accuracy | **100%** |
-| Step F1 score (right deletion steps found) | **0.984** |
-| Exact step order | **84.4%** |
-| Custom test cases I wrote | 5 of 5 passing |
+|---|---:|
+| Deletion status correct | **100%** |
+| F1 on finding the right cleanup steps (1.0 is perfect) | **0.984** |
+| Exact order of the steps | **84.4%** |
 
-Final ranking: **#301 out of 4,094** participants worldwide.
+These sample results came from the rules alone, without AI. All 5 extra test cases I wrote also passed.
 
-## 💡 What I Learned / What I'd Improve
+## The data
 
-- Real-world data is messy: most of the work was turning many file formats into one clean, consistent shape.
-- Simple rules first, AI second: rules handled exact matching reliably, and AI helped with the unclear parts.
-- From the judges' feedback, next time I would:
-  - make missing or unreadable evidence block a `COMPLETE` decision
-  - build the output checks into the main run
-  - report results for the AI path and the fallback path separately
+The evidence came from 6 source types: SQL databases, JSON exports, logs, text notes, PDFs and screenshots. The logs alone came in five different formats.
 
-## 📁 Folder Structure
+## How I analyzed it
 
-```
-code/
-  main.py                 entry point
-  requirements.txt
-  audit/                  the agent
-    extract.py            evidence parsers (SQL, JSON, logs, text, PDF, images)
-    identity.py           current + historical identity matching
-    intent.py             is this really a deletion request? (Claude + keyword fallback)
-    engine.py             discovery, state at audit time, policy, ordered plan
-    media.py              PDF text + screenshot reading (Claude vision / OCR)
-    llm.py                Claude API wrapper with caching and token tracking
-  evaluation/
-    main.py               scoring against the sample answers
-    custom_cases.py       5 custom test cases
-    evaluation_report.md  metrics, failures found, improvements made
-    usage_report.md       token usage and cost of the final run
-```
+1. **Standardized the records.** Every source was turned into the same simple format, showing which system, which record, its state, and whether personal data was exposed.
+2. **Matched each person across systems.** I used their ID and their current and past emails and phone numbers, so older copies weren't missed.
+3. **Compared primary and replica tables.** This showed "ghost" copies, where a record deleted from the main database was still in its copy.
+4. **Followed the data between systems.** In one example, a sync job had recreated a search entry that was already deleted.
+5. **Used only valid evidence.** Only records dated between the deletion request and the audit date counted. A "SUCCESS" message in a log was treated as a claim that still needed checking.
+6. **Listed what was left to do.** The company's deletion rules decided whether each record should be deleted, redacted, anonymized or kept, and in what order.
 
-## ▶️ How to Run
+## What I learned
 
-The challenge dataset belongs to HackerRank and is not included here. Clone the [official starter repo](https://github.com/interviewstreet/hackerrank-orchestrate-october26) for the `dataset/` folder, then copy `code/` next to it:
+- Most of the work was cleaning. Different file types had to be in one consistent format before I could compare anything.
+- Clear rules handled exact matching reliably and made the results easy to explain.
+- Step order was the weakest score (84.4%), so I would improve that next.
+- From the judges' feedback, missing or unreadable evidence should stop a request from being marked complete.
 
-```bash
-pip install -r code/requirements.txt
-python3 code/main.py --no-llm             # free, rule-based run -> output.csv
-python3 code/evaluation/main.py --custom  # scores on samples + custom cases
-```
+## My role
 
-Set `ANTHROPIC_API_KEY` and drop `--no-llm` to use Claude for request text and screenshots.
+I studied the problem and the evidence, decided the matching and checking rules, and tested the results on the sample cases to find and fix weak spots. The code was built with Claude Code, an AI coding assistant, and AI also helped read request text and screenshots.
 
-## 🧰 Skills Used
+The code and the steps to run it are in the [code folder](./code). The dataset belongs to HackerRank, so it isn't included here. It is in the [official starter repo](https://github.com/interviewstreet/hackerrank-orchestrate-october26).
 
-Python · SQL · Data cleaning & parsing · Data lineage · Data validation · LLM APIs (Claude) · Prompt engineering · Building AI agents
+![HackerRank Orchestrate Certificate of Achievement](certificate.png)
