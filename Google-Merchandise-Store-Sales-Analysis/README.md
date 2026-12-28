@@ -67,5 +67,3 @@ The data has 5,692 purchase events, but only 4,451 are separate orders with an o
 | [4_daily_for_dashboard.sql](./4_daily_for_dashboard.sql) | Prepares the daily numbers for the dashboard |
 
 Data source: `bigquery-public-data.ga4_obfuscated_sample_ecommerce`
-
-The SQL was written with the help of an AI assistant. I ran the queries in BigQuery, checked the results and built the dashboard.
