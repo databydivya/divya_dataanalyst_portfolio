@@ -27,8 +27,6 @@ Data Analyst with nearly 2 years of experience on a New York State analyst team,
 | [Movie Rating Prediction](./Upcoming%20Movie_Rating_Prediction) | Python (Pandas, NumPy) | Longer films and history, war and animation genres tend to rate higher. |
 | [Election Data Analysis](./Election_data_analysis) | Python, Scikit-learn | Leader ratings and views on Europe shaped votes far more than gender. Logistic Regression reached 83% accuracy. |
 
-The code for the two hackathon projects was built with an AI coding assistant. I designed the approach and checked the results.
-
 ---
 
 ## Experience
