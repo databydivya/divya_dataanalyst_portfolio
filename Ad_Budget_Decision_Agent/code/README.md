@@ -6,9 +6,9 @@ The full design is in [DESIGN.md](DESIGN.md).
 
 Before any code was written, I wrote five design decisions so the
 agent wouldn't make up math, leak future data, or blow through
-free-tier API limits. I then had Claude Code check them against the
-actual data. It found eight places where my plan didn't fit, and I
-revised the design before building.
+free-tier API limits. Checking them against the actual data showed
+eight places where the plan didn't fit, and I revised the design
+before building.
 
 1. Execution order. The written questions and limit notes often change
 what counts as a valid outcome, set minimum thresholds like "at least

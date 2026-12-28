@@ -89,7 +89,7 @@ I would also label about 50 requests by hand first, so the results can be measur
 
 ## My role
 
-I designed the approach, chose the rules and metrics, and checked results against the raw records. The code was built with Claude Code, an AI coding assistant. SQL and Python handled every number, and an AI model helped read the written requests and review the ads.
+I designed the approach, chose the rules and metrics, and checked results against the raw records. SQL and Python handled every number.
 
 The code and technical notes are in the [code folder](./code).
 

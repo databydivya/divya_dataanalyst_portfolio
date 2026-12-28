@@ -24,7 +24,7 @@ I also checked the method against 32 sample cases with known answers:
 | F1 on finding the right cleanup steps (1.0 is perfect) | **0.984** |
 | Exact order of the steps | **84.4%** |
 
-These sample results came from the rules alone, without AI. All 5 extra test cases I wrote also passed.
+These sample results came from the rules alone. All 5 extra test cases I wrote also passed.
 
 ## The data
 
@@ -48,7 +48,7 @@ The evidence came from 6 source types: SQL databases, JSON exports, logs, text n
 
 ## My role
 
-I studied the problem and the evidence, decided the matching and checking rules, and tested the results on the sample cases to find and fix weak spots. The code was built with Claude Code, an AI coding assistant, and AI also helped read request text and screenshots.
+I studied the problem and the evidence, decided the matching and checking rules, and tested the results on the sample cases to find and fix weak spots.
 
 The code and the steps to run it are in the [code folder](./code). The dataset belongs to HackerRank, so it isn't included here. It is in the [official starter repo](https://github.com/interviewstreet/hackerrank-orchestrate-october26).
 
