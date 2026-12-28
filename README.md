@@ -15,6 +15,7 @@ Data Analyst with nearly 2 years of experience on a New York State analyst team,
 | [Insurance Claims Analysis](./Insurance%20Claims%20Analysis) | Tableau | Urban customers had a 5x higher claim rate than rural customers (31.7% vs. 6.5%). Claim rates rose from 19.2% to 62.5% as driving violation points increased. |
 | [Diabetes Care Gap Analysis](./Diabetes-Care-Gap-Analysis) | SQL (PostgreSQL), Google Sheets | In synthetic health records, 33% of patients under 45 were above their A1c goal, compared with 7% of patients 45 and older (4 of 12 vs. 3 of 45). 2 patients had no kidney test on record. |
 | [Customer Churn Analysis](./Customer%20Churn%20Analysis) | Python (Pandas, Seaborn, Scikit-learn) | Complaints and short tenure were the strongest indicators of a 16.8% churn rate. |
+| [Google Merchandise Store Sales Analysis](./Google-Merchandise-Store-Sales-Analysis) | BigQuery (SQL), GA4, Data Studio | Only 1 in 5 product viewers added to cart, and more than half of revenue came in the four weeks from 23 November to 20 December. Found 906 purchases with no order ID and 335 repeat records. |
 
 ## More projects
 
@@ -46,9 +47,9 @@ Albany, NY, USA · January 2024 – October 2025
 
 ## Skills
 
-- **SQL & Databases:** SQL (joins, aggregations, subqueries, CTEs, window functions), PL/SQL, MySQL, PostgreSQL
-- **Data Analysis:** Data cleaning and validation, data quality checks, data reconciliation, EDA, variance analysis, anomaly detection, hypothesis testing
-- **Visualization & Reporting:** Tableau Desktop, Tableau Server, Power BI
+- **SQL & Databases:** SQL (joins, aggregations, subqueries, CTEs, window functions), PL/SQL, MySQL, PostgreSQL, BigQuery
+- **Data Analysis:** Data cleaning and validation, data quality checks, data reconciliation, EDA, variance analysis, anomaly detection, hypothesis testing, Google Analytics 4 (GA4) data
+- **Visualization & Reporting:** Tableau Desktop, Tableau Server, Power BI, Data Studio (formerly Looker Studio)
 - **Excel:** Pivot Tables, VLOOKUP, Power Query
 - **Python:** Pandas, NumPy, Seaborn, Scikit-learn
 
